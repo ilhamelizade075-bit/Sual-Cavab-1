@@ -6,21 +6,30 @@
     <title>İntellektual Turnir Şousu</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: radial-gradient(circle at center, #090d16 0%, #02040a 100%); color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-        .container { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(16px); border: 2px solid rgba(56, 189, 248, 0.4); width: 100%; max-width: 700px; padding: 35px; border-radius: 24px; box-shadow: 0 0 60px rgba(56, 189, 248, 0.25), 0 25px 50px -12px rgba(0, 0, 0, 0.9); text-align: center; }
+        body { 
+            background: linear-gradient(rgba(9, 13, 22, 0.9), rgba(2, 4, 10, 0.95)), 
+                        url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            color: #f8fafc; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 20px; 
+        }
+        .container { background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(16px); border: 2px solid rgba(56, 189, 248, 0.4); width: 100%; max-width: 720px; padding: 35px; border-radius: 24px; box-shadow: 0 0 60px rgba(56, 189, 248, 0.25), 0 25px 50px -12px rgba(0, 0, 0, 0.9); text-align: center; }
         h1 { font-size: 2.5rem; margin-bottom: 10px; background: linear-gradient(135deg, #38bdf8, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 20px rgba(56,189,248,0.3); }
         p { color: #94a3b8; margin-bottom: 25px; font-size: 1rem; }
         button { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; border: none; padding: 14px 24px; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 1rem; transition: transform 0.2s, box-shadow 0.2s; width: 100%; margin-top: 10px; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); }
         button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6); }
         .secondary-btn { background: #1e293b; border: 1px solid #334155; box-shadow: none; }
-        .secondary-btn:hover { background: #334155; box-shadow: none; }
+        .secondary-btn:hover { background: #475569; box-shadow: none; }
         input, select { width: 100%; padding: 14px 18px; background: #020617; border: 1px solid #334155; border-radius: 12px; color: #fff; font-size: 1rem; outline: none; margin-bottom: 15px; }
         input:focus, select:focus { border-color: #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,0.3); }
         .player-tag { display: inline-flex; align-items: center; background: #1e293b; border: 1px solid #334155; padding: 8px 16px; border-radius: 20px; margin: 6px; font-size: 0.95rem; gap: 10px; }
         .player-tag span { cursor: pointer; color: #f43f5e; font-weight: bold; }
         .game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 1.1rem; font-weight: bold; color: #38bdf8; background: #020617; padding: 12px 20px; border-radius: 12px; border: 1px solid #1e293b; }
         
-        /* 25 Saniyəlik Taymer Bar Dizaynı */
         .timer-bar-container { width: 100%; height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; margin-bottom: 20px; }
         .timer-bar { width: 100%; height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); transition: width 1s linear; }
 
@@ -31,6 +40,8 @@
         .lifeline-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: bold; padding: 10px 20px; width: auto; margin: 0; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3); }
         .lifeline-btn:disabled { background: #1e293b; color: #475569; cursor: not-allowed; transform: none; box-shadow: none; border: 1px solid #334155; }
         #question-box { font-size: 1.35rem; line-height: 1.5; margin: 15px 0; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #020617; padding: 25px; border-radius: 16px; border: 2px solid #1e293b; box-shadow: inset 0 0 20px rgba(0,0,0,0.8); }
+        .final-badge { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #000; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 10px; }
+        .difficulty-badge { font-size: 0.85rem; padding: 4px 10px; border-radius: 6px; background: #334155; color: #38bdf8; margin-bottom: 8px; display: inline-block; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -38,8 +49,8 @@
     <div class="container">
         <!-- 1. ƏSAS MENYU -->
         <div id="main-menu">
-            <h1>🏆 İntellektual Şou</h1>
-            <p>İştirakçıları daxil et, 25 saniyəlik həyəcan dolu turlara başla!</p>
+            <h1>📚 İntellektual Şou</h1>
+            <p>İştirakçıları daxil et, sürətli səsli şouya başla!</p>
             <button onclick="goToSetup()">🚀 Oyunu Başlat</button>
         </div>
 
@@ -47,7 +58,7 @@
         <div id="setup-screen" style="display: none;">
             <h2>İştirakçıları Qeydiyyatdan Keçir</h2>
             <div style="display: flex; gap: 10px;">
-                <input type="text" id="player-name-input" placeholder="Oyunçunun adı (məs: Əli)">
+                <input type="text" id="player-name-input" placeholder="Oyunçunun adı (məs: İlham)" onkeypress="handlePlayerInputKey(event)">
                 <button onclick="addPlayer()" style="width: 130px; margin-top: 0;">Əlavə et</button>
             </div>
             <div id="players-list" style="margin: 15px 0; min-height: 60px; text-align: left;"></div>
@@ -65,29 +76,33 @@
 
         <!-- 3. OYUN EKRANI -->
         <div id="game-screen" style="display: none;">
+            <div id="round-indicator"></div>
+            <div id="difficulty-indicator" class="difficulty-badge">Kateqoriya: Ümumi</div>
             <div class="game-header">
                 <span id="current-round-text">Tur: 1 / 6</span>
-                <span id="current-player-text">Oyunçu: Əli</span>
-                <span id="timer-text" style="color: #f59e0b;">⏱️ 25s</span>
+                <span id="current-player-text">Oyunçu: İlham</span>
+                <span id="timer-text" style="color: #f59e0b;">⏱️ 15s</span>
             </div>
 
-            <!-- Gözlə görünən 25 saniyəlik tərəqqi xətti -->
+            <!-- Taymer Bar -->
             <div class="timer-bar-container">
                 <div class="timer-bar" id="timer-bar"></div>
             </div>
 
-            <div class="lifelines">
+            <div class="lifelines" id="lifelines-container">
                 <button class="lifeline-btn" id="lifeline-50" onclick="useFiftyFifty()">💡 50/50</button>
                 <button class="lifeline-btn" id="lifeline-audience" onclick="useAudience()">📊 Auditoriya</button>
             </div>
 
             <div id="question-box">Sual yüklənir...</div>
 
+            <button id="skip-speech-btn" class="secondary-btn" onclick="skipSpeechAndStart()" style="display: none; background: #334155; font-size: 0.85rem; padding: 8px; margin-bottom: 10px;">⏩ Səsi Keç / Vaxtı Dərhal Başlat</button>
+
             <div class="options-grid" id="options-container">
-                <button class="option-btn" onclick="checkAnswer(0)">Seçim 1</button>
-                <button class="option-btn" onclick="checkAnswer(1)">Seçim 2</button>
-                <button class="option-btn" onclick="checkAnswer(2)">Seçim 3</button>
-                <button class="option-btn" onclick="checkAnswer(3)">Seçim 4</button>
+                <button class="option-btn" onclick="checkAnswer(0)"><span id="opt-label-0">A)</span> <span id="opt-text-0">Seçim 1</span></button>
+                <button class="option-btn" onclick="checkAnswer(1)"><span id="opt-label-1">B)</span> <span id="opt-text-1">Seçim 2</span></button>
+                <button class="option-btn" onclick="checkAnswer(2)"><span id="opt-label-2">C)</span> <span id="opt-text-2">Seçim 3</span></button>
+                <button class="option-btn" onclick="checkAnswer(3)"><span id="opt-label-3">D)</span> <span id="opt-text-3">Seçim 4</span></button>
             </div>
 
             <p id="status-msg" style="margin-top: 15px; font-weight: bold; min-height: 24px;"></p>
@@ -98,32 +113,112 @@
         <!-- 4. NƏTİCƏ / FİNAL EKRANI -->
         <div id="result-screen" style="display: none;">
             <h2 id="result-title">Tur Nəticələri</h2>
+            <p id="result-subtitle" style="margin-bottom: 15px; color: #94a3b8;"></p>
             <div id="scoreboard-list" style="margin: 20px 0; text-align: left;"></div>
             <button id="next-action-btn" onclick="nextRoundOrFinish()">Növbəti Tur</button>
             <button class="secondary-btn" onclick="goHome()" style="margin-top: 10px;">❌ Əsas Menyuya Qayıt</button>
         </div>
     </div>
 
+    <script src="questions.js"></script>
+
     <script>
+        const allQuestions = (typeof quizData !== 'undefined' && quizData.az) 
+            ? quizData.az.map((item, index) => ({
+                id: index + 1,
+                q: item.question,
+                options: item.options,
+                correct: item.correct,
+                category: item.category || "Ümumi",
+                difficulty: index < 31 ? "Orta" : "Çətin"
+            }))
+            : [];
+
+        if (allQuestions.length === 0) {
+            alert("XƏTA: questions.js faylı tapılmadı və ya oxunmadı! Hər iki faylın eyni qovluqda olduğuna əmin ol.");
+        }
+
         let players = [];
+        let eliminatedHistory = [];
         let currentRound = 1;
         let currentPlayerIndex = 0;
         let currentQuestionIndex = 0;
         let qPerPlayer = 2;
-        let timer;
-        let timeLeft = 25;
+        let timer = null;
+        let timeLeft = 15;
+        let maxTime = 15;
         let isReadingPhase = true;
-        let fiftyFiftyUsed = false;
-        let audienceUsed = false;
+        let lifelineUsedThisQuestion = false; // Eyni sualda hər iki köməkliyi birdən basmağın qarşısını alır
+        let askedQuestionIds = [];
+        let speechTimeout = null;
+        let tournamentEndedEarly = false;
 
-        const allQuestions = [
-            { q: "Azərbaycan Demokratik Respublikası hansı ildə yaradılmışdır?", options: ["1918", "1920", "1991", "1936"], correct: 0 },
-            { q: "Dünyanın ən böyük okeanı hansıdır?", options: ["Atlantik", "Hind", "Şaxtalı Buzlu", "Sakit"], correct: 3 },
-            { q: "9-un kvadratı ədədi nəyə bərabərdir?", options: ["72", "81", "18", "99"], correct: 1 },
-            { q: "Çempionlar Liqasını ən çox qazanan klub hansıdır?", options: ["Barcelona", "AC Milan", "Real Madrid", "Manchester United"], correct: 2 },
-            { q: "Azərbaycanın ən uzun çayı hansıdır?", options: ["Kür", "Araz", "Samur", "Qanıx"], correct: 0 },
-            { q: "Üçbucağın daxili bucaqlarının cəmi neçə dərəcədir?", options: ["90°", "180°", "360°", "270°"], correct: 1 }
-        ];
+        function playSound(type) {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
+                    osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.6);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(100, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.4);
+                }
+            } catch(e) { console.log(e); }
+        }
+
+        window.currentUtterance = null;
+        function speakText(text, callback) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                if(speechTimeout) clearTimeout(speechTimeout);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'az-AZ';
+                utterance.rate = 1.3;
+                window.currentUtterance = utterance;
+
+                let isDone = false;
+                const finish = () => {
+                    if (!isDone) {
+                        isDone = true;
+                        if(speechTimeout) clearTimeout(speechTimeout);
+                        if (callback) callback();
+                    }
+                };
+
+                utterance.onend = finish;
+                utterance.onerror = finish;
+                speechTimeout = setTimeout(finish, 5000);
+                window.speechSynthesis.speak(utterance);
+            } else if(callback) {
+                callback();
+            }
+        }
+
+        function skipSpeechAndStart() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            if(speechTimeout) clearTimeout(speechTimeout);
+            startAnsweringTimer();
+        }
 
         function goToSetup() {
             document.getElementById('main-menu').style.display = 'none';
@@ -132,17 +227,43 @@
 
         function goHome() {
             if(timer) clearInterval(timer);
+            if(speechTimeout) clearTimeout(speechTimeout);
+            if('speechSynthesis' in window) window.speechSynthesis.cancel();
+            
+            players = [...players, ...eliminatedHistory];
+            eliminatedHistory = [];
+            players.forEach(p => { 
+                p.score = 0; 
+                p.activeInTournament = true; 
+                p.fiftyFiftyUsed = false;
+                p.audienceUsed = false;
+                delete p.eliminatedRound; 
+            });
+            renderPlayersList();
+
             document.getElementById('setup-screen').style.display = 'none';
             document.getElementById('game-screen').style.display = 'none';
             document.getElementById('result-screen').style.display = 'none';
             document.getElementById('main-menu').style.display = 'block';
         }
 
+        function handlePlayerInputKey(event) {
+            if(event.key === 'Enter') {
+                addPlayer();
+            }
+        }
+
         function addPlayer() {
             const input = document.getElementById('player-name-input');
             const name = input.value.trim();
             if(name && !players.some(p => p.name === name)) {
-                players.push({ name: name, score: 0, activeInTournament: true });
+                players.push({ 
+                    name: name, 
+                    score: 0, 
+                    activeInTournament: true,
+                    fiftyFiftyUsed: false,
+                    audienceUsed: false
+                });
                 input.value = '';
                 renderPlayersList();
             }
@@ -165,14 +286,24 @@
             }
             qPerPlayer = parseInt(document.getElementById('questions-per-player').value);
             currentRound = 1;
-            fiftyFiftyUsed = false;
-            audienceUsed = false;
+            askedQuestionIds = [];
+            eliminatedHistory = [];
+            tournamentEndedEarly = false;
             
-            players.forEach(p => { p.score = 0; p.activeInTournament = true; });
+            // Hər oyunçunun xalını və fərdi köməklik haqlarını sıfırlayırıq
+            players.forEach(p => { 
+                p.score = 0; 
+                p.activeInTournament = true; 
+                p.fiftyFiftyUsed = false;
+                p.audienceUsed = false;
+            });
 
             document.getElementById('setup-screen').style.display = 'none';
             document.getElementById('game-screen').style.display = 'block';
-            startRound();
+            
+            speakText(`${currentRound}-ci tur başlayır. Hər oyunçuya ${qPerPlayer} sual düşür və hər kəsin öz fərdi 50/50 və Auditoriya haqqı var. Səhv bilən uduzur!`, () => {
+                startRound();
+            });
         }
 
         function startRound() {
@@ -181,44 +312,126 @@
             loadTurn();
         }
 
+        function updateLifelineButtons(player) {
+            const btn50 = document.getElementById('lifeline-50');
+            const btnAudience = document.getElementById('lifeline-audience');
+
+            btn50.disabled = player.fiftyFiftyUsed || lifelineUsedThisQuestion;
+            btnAudience.disabled = player.audienceUsed || lifelineUsedThisQuestion;
+
+            btn50.innerText = player.fiftyFiftyUsed ? "💡 50/50 (İstifadə olunub)" : "💡 50/50 (1)";
+            btnAudience.innerText = player.audienceUsed ? "📊 Auditoriya (İstifadə olunub)" : "📊 Auditoriya (1)";
+        }
+
         function loadTurn() {
+            if(timer) clearInterval(timer);
+
             const activePlayers = players.filter(p => p.activeInTournament);
-            if(currentPlayerIndex >= activePlayers.length) {
+
+            if(activePlayers.length === 0) {
                 showRoundResults();
                 return;
             }
 
-            const currentPlayer = activePlayers[currentPlayerIndex];
+            if(currentPlayerIndex >= players.length) {
+                showRoundResults();
+                return;
+            }
+
+            const currentPlayer = players[currentPlayerIndex];
+
+            if(!currentPlayer.activeInTournament) {
+                currentPlayerIndex++;
+                currentQuestionIndex = 0;
+                loadTurn();
+                return;
+            }
+
+            lifelineUsedThisQuestion = false;
+
             document.getElementById('current-round-text').innerText = `Tur: ${currentRound} / 6`;
-            document.getElementById('current-player-text').innerText = `Növbə: ${currentPlayer.name}`;
+            document.getElementById('current-player-text').innerText = `Növbə: ${currentPlayer.name} (${currentQuestionIndex + 1}/${qPerPlayer})`;
             
-            document.getElementById('lifeline-50').disabled = fiftyFiftyUsed;
-            document.getElementById('lifeline-audience').disabled = audienceUsed;
+            const lifelinesContainer = document.getElementById('lifelines-container');
+            const roundIndicator = document.getElementById('round-indicator');
+
+            lifelinesContainer.style.display = 'flex';
+            updateLifelineButtons(currentPlayer);
+
+            if(currentRound === 6) {
+                roundIndicator.innerHTML = `<div class="final-badge">🔥 BÖYÜK FİNAL (İkiqat Xal & Xain Auditoriya!)</div>`;
+            } else {
+                roundIndicator.innerHTML = '';
+            }
 
             isReadingPhase = true;
-            timeLeft = 25; 
-            updateTimerDisplay();
-            document.getElementById('question-box').innerText = `${currentPlayer.name}, sual oxunur (Hazırlaş)...`;
+            document.getElementById('timer-text').innerText = `⏱️ 15s (Oxunur...)`;
+            document.getElementById('timer-bar').style.width = '100%';
+            document.getElementById('skip-speech-btn').style.display = 'block';
+            
+            let availableQuestions = allQuestions.filter(q => !askedQuestionIds.includes(q.id));
+            if(availableQuestions.length === 0) {
+                askedQuestionIds = [];
+                availableQuestions = allQuestions;
+            }
+
+            let targetDiff = "Orta";
+            if (currentRound === 6) {
+                targetDiff = "Çətin";
+            } else {
+                const rand = Math.random();
+                targetDiff = rand < 0.6 ? "Orta" : "Çətin";
+            }
+
+            let filteredQ = availableQuestions.filter(q => q.difficulty === targetDiff);
+            if(filteredQ.length === 0) filteredQ = availableQuestions;
+
+            window.currentQ = filteredQ[Math.floor(Math.random() * filteredQ.length)];
+            askedQuestionIds.push(window.currentQ.id);
+
+            document.getElementById('difficulty-indicator').innerText = `📚 ${window.currentQ.category} | Çətinlik: ${window.currentQ.difficulty}`;
+            document.getElementById('question-box').innerText = window.currentQ.q;
             
             const optionBtns = document.querySelectorAll('.option-btn');
-            optionBtns.forEach(b => {
+            optionBtns.forEach((b, idx) => {
                 b.style.display = 'block';
-                b.style.opacity = '0.3';
+                b.style.opacity = '1';
                 b.disabled = true;
                 b.style.background = 'linear-gradient(135deg, #1e293b, #0f172a)';
                 b.style.borderColor = '#334155';
+                document.getElementById(`opt-text-${idx}`).innerText = window.currentQ.options[idx];
             });
-            document.getElementById('status-msg').innerText = "Sual oxunur...";
+            document.getElementById('status-msg').innerText = "Sual səslənir, diqqət...";
+
+            const optLetters = ["A", "B", "C", "D"];
+            let speechText = `${currentPlayer.name}, ${window.currentQ.category} kateqoriyasından sual səslənir, diqqətin burda olsun! ${window.currentQ.q}. Variantlar: `;
+            window.currentQ.options.forEach((opt, i) => {
+                speechText += `${optLetters[i]} variantı: ${opt}. `;
+            });
+
+            speakText(speechText, () => {
+                startAnsweringTimer();
+            });
+        }
+
+        function startAnsweringTimer() {
+            if(speechTimeout) clearTimeout(speechTimeout);
+            isReadingPhase = false;
+            maxTime = 15;
+            timeLeft = 15;
+            updateTimerDisplay();
+
+            document.getElementById('skip-speech-btn').style.display = 'none';
+
+            const optionBtns = document.querySelectorAll('.option-btn');
+            optionBtns.forEach(b => b.disabled = false);
+            document.getElementById('status-msg').innerText = "Vaxt başladı! Cavabını seç!";
 
             if(timer) clearInterval(timer);
 
             timer = setInterval(() => {
                 timeLeft--;
                 updateTimerDisplay();
-
-                if(timeLeft === 20) {
-                    beginAnsweringPhase();
-                }
 
                 if(timeLeft <= 0) {
                     clearInterval(timer);
@@ -229,22 +442,9 @@
 
         function updateTimerDisplay() {
             document.getElementById('timer-text').innerText = `⏱️ ${timeLeft}s`;
-            const percentage = (timeLeft / 25) * 100;
+            let percentage = (timeLeft / maxTime) * 100;
+            if(percentage > 100) percentage = 100;
             document.getElementById('timer-bar').style.width = percentage + '%';
-        }
-
-        function beginAnsweringPhase() {
-            isReadingPhase = false;
-            window.currentQ = allQuestions[Math.floor(Math.random() * allQuestions.length)];
-            document.getElementById('question-box').innerText = window.currentQ.q;
-
-            const optionBtns = document.querySelectorAll('.option-btn');
-            optionBtns.forEach((btn, idx) => {
-                btn.style.opacity = '1';
-                btn.disabled = false;
-                btn.innerText = window.currentQ.options[idx];
-            });
-            document.getElementById('status-msg').innerText = "Cavabını seç!";
         }
 
         function checkAnswer(selectedIndex) {
@@ -258,29 +458,43 @@
             const optionBtns = document.querySelectorAll('.option-btn');
             optionBtns.forEach(b => b.disabled = true);
 
-            const activePlayers = players.filter(p => p.activeInTournament);
-            const currentPlayer = activePlayers[currentPlayerIndex];
+            const currentPlayer = players[currentPlayerIndex];
+            const pointsToAdd = (currentRound === 6) ? 200 : 100;
+            const optLetters = ["A", "B", "C", "D"];
 
             if(selectedIndex === window.currentQ.correct) {
                 optionBtns[selectedIndex].style.background = '#10b981';
                 optionBtns[selectedIndex].style.borderColor = '#34d399';
-                currentPlayer.score += 10;
-                document.getElementById('status-msg').innerText = "🎉 Düzdür! (+10 xal)";
+                currentPlayer.score += pointsToAdd;
+                document.getElementById('status-msg').innerText = `🎉 Təbriklər! Düzdür! (+${pointsToAdd} xal)`;
                 document.getElementById('status-msg').style.color = '#10b981';
+                
+                playSound('success');
+                speakText("Təbriklər! Düzdür!");
             } else {
                 if(selectedIndex !== -1) {
                     optionBtns[selectedIndex].style.background = '#ef4444';
                     optionBtns[selectedIndex].style.borderColor = '#f87171';
                 }
+                const correctLetter = optLetters[window.currentQ.correct];
                 optionBtns[window.currentQ.correct].style.background = '#10b981';
-                document.getElementById('status-msg').innerText = "❌ Səhvdir / Vaxt bitdi! Turdan kənarlaşdırıldın.";
-                document.getElementById('status-msg').style.color = '#ef4444';
+                document.getElementById('status-msg').innerText = `❌ Səhvdir! Doğru cavab: ${correctLetter}. Səhv bildiyin üçün turdan kənarlaşdırıldın!`;
+                document.getElementById('status-msg').style.color = '#f87171';
                 
-                // Avtomatik turdan kənarlaşdırma
                 currentPlayer.activeInTournament = false;
+                currentPlayer.eliminatedRound = currentRound;
+                playSound('wrong');
+                speakText(`Ay ${currentPlayer.name}, ay! Səhv cavab! Turdan kənarlaşdırıldın.`);
             }
 
             setTimeout(() => {
+                const remainingActive = players.filter(p => p.activeInTournament);
+
+                if(remainingActive.length === 0) {
+                    showRoundResults();
+                    return;
+                }
+
                 currentQuestionIndex++;
                 if(currentQuestionIndex < qPerPlayer && currentPlayer.activeInTournament) {
                     loadTurn();
@@ -289,13 +503,18 @@
                     currentQuestionIndex = 0;
                     loadTurn();
                 }
-            }, 2500);
+            }, 3500);
         }
 
         function useFiftyFifty() {
-            if(fiftyFiftyUsed || isReadingPhase) return;
-            fiftyFiftyUsed = true;
-            document.getElementById('lifeline-50').disabled = true;
+            const currentPlayer = players[currentPlayerIndex];
+            if(!currentPlayer || currentPlayer.fiftyFiftyUsed || lifelineUsedThisQuestion || isReadingPhase) return;
+            
+            currentPlayer.fiftyFiftyUsed = true;
+            lifelineUsedThisQuestion = true;
+            updateLifelineButtons(currentPlayer);
+
+            if(timer) clearInterval(timer);
 
             const correct = window.currentQ.correct;
             let hiddenCount = 0;
@@ -308,62 +527,181 @@
                     hiddenCount++;
                 }
             });
+
+            speakText(`${currentPlayer.name} 50/50 haqqından istifadə etdi, vaxta 5 saniyə əlavə olundu.`, () => {
+                timeLeft += 5;
+                maxTime = Math.max(maxTime, timeLeft);
+                updateTimerDisplay();
+                timer = setInterval(() => {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    if(timeLeft <= 0) {
+                        clearInterval(timer);
+                        handleAnswer(-1); 
+                    }
+                }, 1000);
+            });
         }
 
         function useAudience() {
-            if(audienceUsed || isReadingPhase) return;
-            audienceUsed = true;
-            document.getElementById('lifeline-audience').disabled = true;
+            const currentPlayer = players[currentPlayerIndex];
+            if(!currentPlayer || currentPlayer.audienceUsed || lifelineUsedThisQuestion || isReadingPhase) return;
+            
+            currentPlayer.audienceUsed = true;
+            lifelineUsedThisQuestion = true;
+            updateLifelineButtons(currentPlayer);
 
-            const correct = window.currentQ.correct;
-            alert(`📊 Auditoriyanın rəyi:\n${window.currentQ.options[correct]} variantına daha çox səs verdilər!`);
+            if(timer) clearInterval(timer);
+
+            const correctIdx = window.currentQ.correct;
+            let percentages = [0, 0, 0, 0];
+            let incorrectIndices = [0, 1, 2, 3].filter(i => i !== correctIdx);
+
+            let isDeceptive = (currentRound === 6) || (Math.random() < 0.4);
+            let targetIdx = correctIdx;
+
+            if (isDeceptive) {
+                targetIdx = incorrectIndices[Math.floor(Math.random() * incorrectIndices.length)];
+            }
+
+            let targetPct = Math.floor(Math.random() * 30) + 45;
+            percentages[targetIdx] = targetPct;
+
+            let remaining = 100 - targetPct;
+            let otherIndices = [0, 1, 2, 3].filter(i => i !== targetIdx);
+
+            let p1 = Math.floor(Math.random() * (remaining - 2));
+            let p2 = Math.floor(Math.random() * (remaining - p1 - 1));
+            let p3 = remaining - p1 - p2;
+
+            percentages[otherIndices[0]] = p1;
+            percentages[otherIndices[1]] = p2;
+            percentages[otherIndices[2]] = p3;
+
+            const optLetters = ["A", "B", "C", "D"];
+            optLetters.forEach((letter, idx) => {
+                const textElem = document.getElementById(`opt-text-${idx}`);
+                textElem.innerText = `${window.currentQ.options[idx]} — ${percentages[idx]}%`;
+            });
+
+            let speechMsg = isDeceptive && currentRound === 6 ? 
+                `${currentPlayer.name} auditoriya köməkliyi seçdi. Amma diqqətli olun, xain auditoriya çaşdırdı! Vaxta 5 saniyə əlavə olundu.` : 
+                `${currentPlayer.name} auditoriya köməkliyi seçdi, vaxta 5 saniyə əlavə olundu.`;
+
+            speakText(speechMsg, () => {
+                timeLeft += 5;
+                maxTime = Math.max(maxTime, timeLeft);
+                updateTimerDisplay();
+                timer = setInterval(() => {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    if(timeLeft <= 0) {
+                        clearInterval(timer);
+                        handleAnswer(-1); 
+                    }
+                }, 1000);
+            });
         }
 
         function showRoundResults() {
+            if(timer) clearInterval(timer);
+            if('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('skip-speech-btn').style.display = 'none';
             document.getElementById('game-screen').style.display = 'none';
             document.getElementById('result-screen').style.display = 'block';
 
-            const sorted = [...players].sort((a,b) => b.score - a.score);
-            document.getElementById('result-title').innerText = `${currentRound}-ci Turun Nəticələri`;
+            const activePlayers = players.filter(p => p.activeInTournament);
+            const allParticipants = [...players, ...eliminatedHistory];
+            
+            const sorted = allParticipants.sort((a, b) => {
+                if (a.activeInTournament !== b.activeInTournament) {
+                    return a.activeInTournament ? -1 : 1;
+                }
+                return b.score - a.score;
+            });
+
+            const resultTitle = document.getElementById('result-title');
+            const resultSubtitle = document.getElementById('result-subtitle');
+            const nextBtn = document.getElementById('next-action-btn');
+
+            if (activePlayers.length === 0) {
+                tournamentEndedEarly = true;
+                resultTitle.innerText = `💀 TURNİR BİTDİ — QALİB YOXDUR!`;
+                resultSubtitle.innerText = `${currentRound}-ci turda bütün iştirakçılar səhv cavab verərək kənarlaşdırıldı.`;
+                playSound('wrong');
+                speakText(`Təəssüf! ${currentRound}-ci turda bütün oyunçular kənarlaşdırıldı və turnir qalibsiz başa çatdı.`);
+                nextBtn.innerText = "🎯 Yenidən Başla";
+            } else if (activePlayers.length === 1) {
+                tournamentEndedEarly = true;
+                const champion = activePlayers[0];
+                resultTitle.innerText = `🏆 TURNİR BİTDİ — ÇEMPİON: ${champion.name}! 🎉`;
+                resultSubtitle.innerText = `Bütün rəqiblər kənarlaşdırıldı və ${champion.name} tək qalaraq çempion oldu!`;
+                playSound('success');
+                speakText(`Bütün rəqiblər kənarlaşdırıldı! Möhtəşəm çempion, ${champion.name} oldu! Təbriklər!`);
+                nextBtn.innerText = "🎯 Yenidən Başla";
+            } else if (currentRound >= 6) {
+                tournamentEndedEarly = true;
+                const champion = activePlayers.sort((a, b) => b.score - a.score)[0];
+                resultTitle.innerText = `🏆 FİNAL BİTDİ — ÇEMPİON: ${champion.name}! 🎉`;
+                resultSubtitle.innerText = `6-cı turun sonunda ən yüksək nəticə ilə qalib!`;
+                playSound('success');
+                speakText(`Final bitdi. Möhtəşəm çempion, ${champion.name} oldu! Təbriklər!`);
+                nextBtn.innerText = "🎯 Yenidən Başla";
+            } else {
+                tournamentEndedEarly = false;
+                resultTitle.innerText = `${currentRound}-ci Turun Nəticələri`;
+                resultSubtitle.innerText = `Növbəti tura keçən aktiv oyunçu sayı: ${activePlayers.length}`;
+                speakText(`${currentRound}-ci turun nəticələri açıqlandı. ${activePlayers.length} oyunçu növbəti tura vəsiqə qazandı.`);
+                nextBtn.innerText = currentRound === 5 ? "🏆 6-cı Tur (Böyük Finala Keç)" : "➡️ Növbəti Tura Keç";
+            }
             
             const list = document.getElementById('scoreboard-list');
             list.innerHTML = sorted.map((p, idx) => `
-                <div style="padding: 10px 15px; background: #020617; border: 1px solid #1e293b; margin-bottom: 8px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
-                    <span>#${idx+1} ${p.name} ${!p.activeInTournament ? '<span style="color:#ef4444; font-size:0.8rem;">(Kənarlaşdırıldı)</span>' : ''}</span> 
+                <div style="padding: 12px 15px; background: #020617; border: 1px solid ${p.activeInTournament ? '#1e293b' : '#450a0a'}; margin-bottom: 8px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; opacity: ${p.activeInTournament ? '1' : '0.65'};">
+                    <span>
+                        #${idx+1} <strong>${p.name}</strong> 
+                        ${p.activeInTournament 
+                            ? `<span style="color:#10b981; font-size:0.8rem; margin-left:6px;">✅ Aktivdir (${!p.fiftyFiftyUsed ? '💡' : ''}${!p.audienceUsed ? '📊' : ''})</span>` 
+                            : `<span style="color:#ef4444; font-size:0.8rem; margin-left:6px;">❌ Kənarlaşdırıldı (${p.eliminatedRound || currentRound}-ci tur)</span>`}
+                    </span> 
                     <span style="color: #38bdf8; font-weight: bold;">${p.score} xal</span>
                 </div>
             `).join('');
-
-            const nextBtn = document.getElementById('next-action-btn');
-            if(currentRound === 5) {
-                nextBtn.innerText = "🏆 6-cı Tur (Böyük Finala Keç)";
-            } else if(currentRound >= 6) {
-                nextBtn.innerText = "🎯 Oyunu Bitir / Menyuya Qayıt";
-            } else {
-                nextBtn.innerText = "➡️ Növbəti Tura Keç";
-            }
         }
 
         function nextRoundOrFinish() {
-            if(currentRound >= 6) {
+            if(tournamentEndedEarly || currentRound >= 6) {
                 goHome();
+                return;
+            }
+
+            const eliminatedNow = players.filter(p => !p.activeInTournament);
+            eliminatedHistory.push(...eliminatedNow);
+            players = players.filter(p => p.activeInTournament);
+
+            if (players.length < 2) {
+                showRoundResults();
                 return;
             }
 
             if(currentRound === 5) {
                 players.sort((a,b) => b.score - a.score);
                 if(players.length > 5) {
+                    const cutPlayers = players.slice(5);
+                    cutPlayers.forEach(p => { p.activeInTournament = false; p.eliminatedRound = 5; });
+                    eliminatedHistory.push(...cutPlayers);
                     players = players.slice(0, 5);
                 }
-                alert("Möhtəşəm! Ən yaxşı oyunçular 6-cı tur Finalına vəsiqə qazandılar!");
+                alert("Möhtəşəm! Ən yaxşı aktiv oyunçular 6-cı tur Finalına vəsiqə qazandılar!");
             }
-
-            players.forEach(p => p.activeInTournament = true);
 
             currentRound++;
             document.getElementById('result-screen').style.display = 'none';
             document.getElementById('game-screen').style.display = 'block';
-            startRound();
+            
+            speakText(`${currentRound}-ci tur başlayır. Yalnız ${players.length} aktiv oyunçu yarışa davam edir. Səhv bilən uduzur!`, () => {
+                startRound();
+            });
         }
     </script>
 </body>
